@@ -1,0 +1,77 @@
+# Gahwa: A Computational Lexicon for Emirati Arabic
+
+## About
+
+Gahwa is a publicly available, machine-readable lexicon for Emirati Arabic. It combines and enriches lexical information from multiple existing resources.
+
+Each record links an entry form to its lemma and includes part-of-speech annotations, root information, English glosses, a Modern Standard Arabic lemma equivalent, lemma frequencies, and source information.
+
+Gahwa is introduced in our [ArabicNLP 2026 paper](https://aclanthology.org/2026.arabicnlp-main.16/).
+
+## Download
+
+Download Gahwa v1.0 in either format:
+
+- [Gahwa.tsv](data/Gahwa.tsv)
+- [Gahwa.xlsx](data/Gahwa.xlsx)
+
+Both files contain the same entries and columns. The TSV is UTF-8 encoded, with a header row and tab-separated fields.
+
+## Data Format
+
+The following table lists the dataset column names and their respective descriptions.
+
+| Column | Description |
+| --- | --- |
+| Source | Original source of the lexical entry. |
+| Index | Unique record identifier. |
+| Root | Templatic consonantal root or NTWS (non-templatic word stem). |
+| Type | Lemma if Entry and Lemma are identical; Word otherwise. |
+| Entry | Base word form represented by the record. |
+| Lemma | Lemma linked to the represented form. |
+| CAMeL_POS | Fine-grained part-of-speech morphological category. |
+| POS | Core part-of-speech category. |
+| English_Gloss | English gloss of the lemma. |
+| MSA_Lemma | Modern Standard Arabic lemma equivalent. |
+| CAMeLBERT_Freq | Lemma frequency from CAMeLBERT-Mix counts. |
+| Source_ID | Identifier in the source resource. N/A indicates a missing AEWiki identifier. |
+| Root Verified | TRUE for AEWiki/AE Verb Lexicon roots or completed root review; FALSE for estimated roots. Blank indicates unverified. |
+| MSA Lemma Verified | TRUE when the retained MSA equivalent matches the completed annotation; FALSE otherwise. |
+
+## Evaluation
+
+For detailed evaluation results and dataset statistics for v1.0, see [EVALUATION.md](EVALUATION.md).
+
+## Changelog
+
+For the version history, see [CHANGELOG.md](CHANGELOG.md).
+
+## Citation
+
+If you use Gahwa, please cite:
+
+```bibtex
+@inproceedings{alzaabi-etal-2026-gahwa,
+  title = {Gahwa: A Computational Lexicon for Emirati Arabic},
+  author = {Alzaabi, Saeed and Khalifa, Salam and Saeed, Mostafa and
+            Dibas, Shahd and Aldarmaki, Hanan and Habash, Nizar},
+  booktitle = {Proceedings of The Fourth Arabic Natural Language Processing Conference},
+  year = {2026},
+  pages = {219--227},
+  publisher = {Association for Computational Linguistics},
+  url = {https://aclanthology.org/2026.arabicnlp-main.16/}
+}
+```
+
+## License
+
+The Gahwa dataset is licensed under the [Creative Commons Attribution-ShareAlike 4.0 International License (CC BY-SA 4.0)](https://creativecommons.org/licenses/by-sa/4.0/).
+
+## Contact
+
+- Saeed Alzaabi: [saeed.alzaabi@nyu.edu](mailto:saeed.alzaabi@nyu.edu)
+- Salam Khalifa: [salam.khalifa@nyu.edu](mailto:salam.khalifa@nyu.edu)
+- Mostafa Saeed: [mostafa.saeed@nyu.edu](mailto:mostafa.saeed@nyu.edu)
+- Shahd Dibas: [shahd.dibas@mbzuai.ac.ae](mailto:shahd.dibas@mbzuai.ac.ae)
+- Hanan Aldarmaki: [hanan.aldarmaki@mbzuai.ac.ae](mailto:hanan.aldarmaki@mbzuai.ac.ae)
+- Nizar Habash: [nizar.habash@nyu.edu](mailto:nizar.habash@nyu.edu)
