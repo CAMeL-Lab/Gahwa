@@ -1,5 +1,5 @@
 # Changelog
 
-## v1.0
+## v1.0 (current)
 
 - Initial release.

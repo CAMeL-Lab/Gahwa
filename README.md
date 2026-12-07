@@ -10,14 +10,11 @@ Gahwa is introduced in our [ArabicNLP 2026 paper](https://aclanthology.org/2026.
 
 ## Download
 
-Download Gahwa v1.0 in either format:
-
-- [Gahwa.tsv](data/Gahwa.tsv)
-- [Gahwa.xlsx](data/Gahwa.xlsx)
-
-Both files contain the same entries and columns. The TSV is UTF-8 encoded, with a header row and tab-separated fields.
+Download a specific version of Gahwa from [Releases](https://github.com/Alzaabi-S/Gahwa_testv1/releases).
 
 ## Data Format
+
+The dataset is provided in TSV and Excel formats. Both files contain the same entries and columns. The TSV is UTF-8 encoded, with a header row and tab-separated fields.
 
 The following table lists the dataset column names and their respective descriptions.
 
