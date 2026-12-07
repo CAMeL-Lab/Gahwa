@@ -1,24 +1,26 @@
-# Gahwa v1.0: Statistics and Evaluation
+# Gahwa v1.1: Statistics and Evaluation
 
-These statistics and evaluation results correspond to Gahwa v1.0, the version accompanying the ArabicNLP 2026 paper.
+These statistics and coverage results correspond to Gahwa v1.1.
 
 ## Statistics
 
 | Inventory | Count |
 | --- | ---: |
-| Gumar Ann records | 24,607 |
-| AE Verb Lexicon records | 7,924 |
-| Gulf Wiktionary records | 1,161 |
-| Consolidated records | 33,687 |
-| Distinct lemmas (L) | 8,890 |
-| Distinct lemma–POS pairs (LP) | 9,339 |
-| Distinct lemma–POS–gloss triples (LPG) | 10,456 |
+| Entries | 28,661 |
+| Distinct lemmas (L) | 8,620 |
+| Distinct lemma–POS pairs (LP) | 9,159 |
+| Distinct lemma–POS–gloss triples (LPG) | 11,332 |
+| Records attributed to Gumar Ann | 20,511 |
+| Records attributed to AE Verb Lexicon | 7,788 |
+| Records attributed to Gulf Wiktionary | 1,247 |
 
-The distinct lexical-entry unit in Gahwa is lemma-POS-gloss (LPG). The lemma gives the lexical head, POS separates category-specific uses, and the normalized English gloss distinguishes meanings that share the same lemma and POS.
+L, LP, and LPG count distinct values of Lemma, Lemma + POS, and Lemma + POS + English_Gloss, respectively, using the released fields as stored. LPG uses the complete English_Gloss field.
+
+Source counts refer to retained records carrying each source label. Records attributed to more than one source are counted under each source, so these counts overlap.
 
 ## Evaluation
 
-We evaluate Gahwa through automatic coverage analysis of three Emirati datasets, GumarAE, Mixat, and the Ramsa Corpus, against existing Arabic morphological resources, and through analysis of out-of-vocabulary (OOV) forms.
+We evaluate Gahwa through automatic coverage analysis of three Emirati datasets, GumarAE, Mixat, and the Ramsa Corpus, against existing Arabic morphological resources.
 
 ### Datasets
 
@@ -38,65 +40,42 @@ A type is in-vocabulary (INV) if any analyzer returns an analysis, and out-of-vo
 
 We use two LP matching conditions: Exact compares lemma strings as given, whereas dediacritized matching (Dediac) strips Arabic diacritics before comparison. LP-match columns use analyzer-covered output as the denominator, while effective coverage uses the full evaluation corpus. All values below are percentages.
 
-
 #### GumarAE
 
 | Analyzer | INV types | INV tokens | Gahwa types Exact | Gahwa types Dediac | Gahwa tokens Exact | Gahwa tokens Dediac | Effective Exact | Effective Dediac |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLF | 37.5 | 83.7 | 77.7 | 93.5 | 84.4 | 95.4 | 70.6 | 79.8 |
-| EGY | 35.9 | 79.3 | 60.8 | 75.7 | 76.7 | 89.5 | 60.8 | 71.0 |
-| MSA | 52.0 | 87.3 | 48.8 | 69.1 | 63.8 | 86.8 | 55.7 | 75.7 |
-| ANY | 63.3 | 93.3 | 71.3 | 80.2 | 92.6 | 95.2 | 86.4 | 88.8 |
-| ANY + RepNorm | 84.4 | 97.3 | 71.3 | 80.9 | 92.0 | 94.8 | 89.5 | 92.2 |
+| GLF | 37.5 | 83.7 | 91.9 | 98.2 | 97.5 | 99.6 | 81.6 | 83.4 |
+| EGY | 35.9 | 79.3 | 54.2 | 75.0 | 73.6 | 86.7 | 58.4 | 68.7 |
+| MSA | 52.0 | 87.3 | 36.3 | 63.5 | 50.4 | 83.2 | 44.0 | 72.6 |
+| ANY | 63.3 | 93.3 | 70.1 | 79.4 | 92.4 | 94.9 | 86.3 | 88.6 |
+| ANY + RepNorm | 84.4 | 97.3 | 71.7 | 80.0 | 91.9 | 94.4 | 89.4 | 91.9 |
 
 #### Mixat
 
 | Analyzer | INV types | INV tokens | Gahwa types Exact | Gahwa types Dediac | Gahwa tokens Exact | Gahwa tokens Dediac | Effective Exact | Effective Dediac |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLF | 70.8 | 89.6 | 78.9 | 94.8 | 83.5 | 94.0 | 74.9 | 84.3 |
-| EGY | 75.8 | 91.0 | 67.1 | 81.5 | 75.5 | 90.1 | 68.7 | 82.0 |
-| MSA | 87.8 | 95.7 | 58.6 | 78.6 | 65.0 | 86.7 | 62.2 | 82.9 |
-| ANY | 95.6 | 98.8 | 80.7 | 86.6 | 92.8 | 95.3 | 91.6 | 94.1 |
-| ANY + RepNorm | 95.9 | 98.8 | 80.6 | 86.5 | 92.7 | 95.3 | 91.7 | 94.2 |
+| GLF | 70.8 | 89.6 | 93.9 | 99.1 | 97.9 | 99.8 | 87.7 | 89.4 |
+| EGY | 75.8 | 91.0 | 59.5 | 81.3 | 73.6 | 88.5 | 67.0 | 80.5 |
+| MSA | 87.8 | 95.7 | 43.5 | 73.1 | 47.8 | 80.7 | 45.8 | 77.2 |
+| ANY | 95.6 | 98.8 | 79.8 | 86.5 | 92.8 | 95.3 | 91.6 | 94.1 |
+| ANY + RepNorm | 95.9 | 98.8 | 79.8 | 86.5 | 92.8 | 95.3 | 91.7 | 94.2 |
 
 #### Ramsa Corpus
 
 | Analyzer | INV types | INV tokens | Gahwa types Exact | Gahwa types Dediac | Gahwa tokens Exact | Gahwa tokens Dediac | Effective Exact | Effective Dediac |
 | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
-| GLF | 66.6 | 81.7 | 78.1 | 94.2 | 82.9 | 94.3 | 67.7 | 77.1 |
-| EGY | 76.8 | 88.1 | 64.0 | 77.0 | 72.6 | 86.2 | 64.0 | 76.0 |
-| MSA | 90.7 | 96.3 | 54.7 | 75.3 | 60.8 | 83.6 | 58.6 | 80.6 |
-| ANY | 95.4 | 98.3 | 76.9 | 82.6 | 86.5 | 90.5 | 85.0 | 89.0 |
-| ANY + RepNorm | 95.8 | 98.4 | 76.8 | 82.6 | 86.5 | 90.5 | 85.1 | 89.1 |
+| GLF | 66.6 | 81.7 | 95.1 | 99.4 | 97.9 | 99.8 | 80.0 | 81.6 |
+| EGY | 76.8 | 88.1 | 56.7 | 76.4 | 70.0 | 84.3 | 61.7 | 74.3 |
+| MSA | 90.7 | 96.3 | 40.3 | 70.0 | 44.3 | 79.6 | 42.7 | 76.6 |
+| ANY | 95.4 | 98.3 | 75.7 | 82.3 | 85.8 | 90.4 | 84.3 | 88.9 |
+| ANY + RepNorm | 95.8 | 98.4 | 75.6 | 82.3 | 85.8 | 90.4 | 84.4 | 89.0 |
 
-### Repeated-letter Normalization
+## Repeated-letter normalization
 
-We apply repeated-letter normalization (RepNorm) to all OOV forms by progressively collapsing repeated character sequences. We first reduce each repeated sequence to at most two characters; if the resulting form remains OOV, we reduce it further to a single character. The table compares ANY before and after RepNorm.
+We apply repeated-letter normalization (RepNorm) to all OOV forms by progressively collapsing repeated character sequences. We first reduce each repeated sequence to at most two characters; if the resulting form remains OOV, we reduce it further to a single character. The ANY + RepNorm rows above report coverage with this normalization.
 
-| Dataset | INV types before | INV types after | INV tokens before | INV tokens after | Effective Dediac before | Effective Dediac after |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| GumarAE | 63.3 | 84.4 | 93.3 | 97.3 | 88.8 | 92.2 |
-| Mixat | 95.6 | 95.9 | 98.8 | 98.8 | 94.1 | 94.2 |
-| Ramsa Corpus | 95.4 | 95.8 | 98.3 | 98.4 | 89.0 | 89.1 |
+## Limitations
 
 We acknowledge that these matches may not necessarily be the correct analysis in context, but represent a possible analysis nonetheless.
 
 One resource used to construct Gahwa, Gumar Ann, is derived from material related to GumarAE, although it represents only about 1.5% of its size. Coverage estimates also depend on the available morphological analyzers, whose own lexical limitations may underestimate the true coverage of Gahwa.
-
-### OOV Analysis
-
-GumarAE is based on a systematic sample of 1,000 residual types (8,623 tokens), while the smaller Ramsa and Mixat datasets include all remaining OOV types: 331 (416 tokens) and 638 (1,070 tokens), respectively.
-
-All types included in the three error-analysis sets are manually checked and assigned a single dominant error category by the authors. For Ramsa and Mixat, preliminary LLM-assisted labels were used as a starting point, but every label was subsequently manually verified and corrected using the same categories and criteria applied to GumarAE. When multiple phenomena overlap, the category judged to be the primary cause of analyzer failure is selected.
-
-Percentages refer to the reviewed OOV sets.
-
-| Category | GumarAE tokens % | GumarAE types % | Ramsa tokens % | Ramsa types % | Mixat tokens % | Mixat types % |
-| --- | ---: | ---: | ---: | ---: | ---: | ---: |
-| Dialect / lexical gap | 78.6 | 33.3 | 45.9 | 43.8 | 51.5 | 43.1 |
-| Orthographic / spelling variation | 6.3 | 21.4 | 12.2 | 14.2 | 8.4 | 11.6 |
-| Fused expression / tokenization | 6.8 | 21.0 | 4.5 | 5.1 | 16.2 | 13.1 |
-| Dialect morphology / clitic gap | 4.3 | 11.6 | 17.7 | 19.6 | 15.3 | 21.9 |
-| Proper name / named entity | 1.6 | 3.3 | 3.8 | 2.7 | 1.7 | 2.1 |
-| Loanword / foreign form | 1.3 | 4.3 | 11.0 | 10.2 | 5.3 | 6.1 |
-| Unclear / ambiguous | 0.7 | 5.1 | 4.5 | 4.2 | 1.3 | 1.8 |

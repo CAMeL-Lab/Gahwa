@@ -21,9 +21,9 @@ The following table lists the dataset column names and their respective descript
 | Column | Description |
 | --- | --- |
 | Source | Original source of the lexical entry. |
-| Index | Unique record identifier. |
-| Root | Templatic consonantal root or NTWS (non-templatic word stem). |
-| Type | Lemma if Entry and Lemma are identical; Word otherwise. |
+| Index | Sequential record number within this release. |
+| Root | Arabic root letters separated by dots, or NTWS (non-templatic word stem). |
+| Type | LEMMA, WORD, or PHRASE. |
 | Entry | Base word form represented by the record. |
 | Lemma | Lemma linked to the represented form. |
 | CAMeL_POS | Fine-grained part-of-speech morphological category. |
@@ -31,13 +31,15 @@ The following table lists the dataset column names and their respective descript
 | English_Gloss | English gloss of the lemma. |
 | MSA_Lemma | Modern Standard Arabic lemma equivalent. |
 | CAMeLBERT_Freq | Lemma frequency from CAMeLBERT-Mix counts. |
-| Source_ID | Identifier in the source resource. N/A indicates a missing AEWiki identifier. |
-| Root Verified | TRUE for AEWiki/AE Verb Lexicon roots or completed root review; FALSE for estimated roots. Blank indicates unverified. |
-| MSA Lemma Verified | TRUE when the retained MSA equivalent matches the completed annotation; FALSE otherwise. |
+| Source_ID | Identifier in the source resource; N/A when unavailable. |
+| Root Verified | TRUE when marked verified; blank otherwise. |
+| MSA Lemma Verified | TRUE when marked verified; blank otherwise. |
+
+Spaces in multiword entries and English gloss expressions are represented by underscores. Source attribution and root alternatives are retained when records are merged.
 
 ## Evaluation
 
-For detailed evaluation results and dataset statistics for v1.0, see [EVALUATION.md](EVALUATION.md).
+For detailed evaluation results and dataset statistics for v1.1, see [EVALUATION.md](EVALUATION.md).
 
 ## Changelog
 
